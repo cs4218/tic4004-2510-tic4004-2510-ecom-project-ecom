@@ -1,5 +1,15 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Playwright
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+/playwright/.auth/
+
+# Coverage
+/coverage/
+
+# Environment
+.env
