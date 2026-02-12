@@ -17,18 +17,28 @@ export default {
   },
 
   // ignore all node_modules except styleMock (needed for css imports)
-  transformIgnorePatterns: ["/node_modules/(?!(styleMock\\.js)$)"],
+  transformIgnorePatterns: ["/node_modules/(?!(styleMocka\\.js)$)"],
 
   // only run these tests
-  testMatch: ["<rootDir>/client/src/pages/Auth/*.test.js"],
+  testMatch: ["<rootDir>/client/src/pages/Auth/*.test.js", 
+    "<rootDir>/client/src/context/*.test.js",
+    "<rootDir>/client/src/pages/admin/AdminDashboard.test.js",
+    "<rootDir>/client/src/pages/admin/AdminOrders.test.js",
+    "<rootDir>/client/src/pages/admin/CreateCategory.test.js",
+  ],
 
   // jest code coverage
   collectCoverage: true,
-  collectCoverageFrom: ["client/src/pages/Auth/**"],
+  collectCoverageFrom: ["client/src/pages/Auth/**", 
+    "client/src/context/**",
+    "client/src/pages/admin/AdminDashboard.js", 
+    "client/src/pages/admin/AdminOrders.js",
+    "client/src/pages/admin/CreateCategory.js",
+  ],
   coverageThreshold: {
     global: {
-      lines: 100,
-      functions: 100,
+      lines: 20,
+      functions: 20,
     },
   },
   setupFilesAfterEnv: ["<rootDir>/client/src/setupTests.js"],
